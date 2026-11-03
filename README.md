@@ -10,7 +10,7 @@ Keep project descriptions short: general purpose, personal contribution, technol
 
 The October 2026 refresh checked local project READMEs, source structure, and package manifests. Local code demonstrates project existence and technology choices; it does not prove live deployment or independently verify every personal contribution. Worktree folders are not separate projects.
 
-Before publishing, confirm education and certification status, employment title/dates, existing achievement figures, public project links, and the downloadable CV. The CV PDF was retained without changes; its current accuracy has not been verified.
+Before publishing, confirm education and certification status, employment title/dates, existing achievement figures, public project links, and the downloadable CV. The downloadable CV PDF was regenerated from the November 2026 CV (Junior Developer at SmartBrains Kenya since May 2026; BSc IT graduated 2026).
 
 Check desktop/mobile layouts, both themes, navigation, project filters, reduced-motion behavior, and CV download after editing.
 
