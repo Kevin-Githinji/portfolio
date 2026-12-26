@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darasa Assessment Platform | Kevin Githinji</title>
+    <meta name="description" content="How Kevin Githinji built Darasa, a school assessment platform with autosaved answers, background marking and teacher-reviewed results, using React, Node.js and PostgreSQL.">
+    <meta name="author" content="Kevin Githinji">
+    <link rel="canonical" href="https://portfolio.kevorahub.com/projects/darasa/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Kevin Githinji">
+    <meta property="og:locale" content="en_KE">
+    <meta property="og:title" content="Darasa Assessment Platform | Kevin Githinji">
+    <meta property="og:description" content="A school assessment platform with autosaved answers, background marking and teacher-reviewed results.">
+    <meta property="og:url" content="https://portfolio.kevorahub.com/projects/darasa/">
+    <meta property="og:image" content="https://portfolio.kevorahub.com/assets/projects/darasa-sample.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "name": "Darasa Assessment Platform",
+          "url": "https://portfolio.kevorahub.com/projects/darasa/",
+          "image": "https://portfolio.kevorahub.com/assets/projects/darasa-sample.png",
+          "description": "An assessment platform for schools and independent teachers, with autosaved answers, background marking and teacher-reviewed results.",
+          "keywords": "React, TypeScript, Node.js, Express, PostgreSQL",
+          "creator": {
+            "@type": "Person",
+            "name": "Kevin Githinji",
+            "url": "https://portfolio.kevorahub.com/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Kevin Githinji", "item": "https://portfolio.kevorahub.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Darasa Assessment Platform" }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%237c3aed'/><text x='50' y='68' font-size='50' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'>KG</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        // Match the theme chosen on the home page
+        try { if (localStorage.getItem('theme') === 'light') document.documentElement.className = 'light'; } catch (e) { }
+    </script>
+    <style>
+        :root { --bg: #050505; --text: #f4f4f5; --muted: #a1a1aa; --line: rgba(255,255,255,.1); --card: rgba(255,255,255,.03); --accent: #c4b5fd; }
+        .light { --bg: #f8fafc; --text: #0f172a; --muted: #475569; --line: #e2e8f0; --card: #fff; --accent: #6d28d9; }
+        * { box-sizing: border-box; margin: 0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+        a { color: var(--accent); }
+        :focus-visible { outline: 2px solid #a78bfa; outline-offset: 4px; }
+        .skip-link { position: fixed; top: -100px; left: 1rem; z-index: 10; padding: .75rem 1rem; background: #7c3aed; color: #fff; }
+        .skip-link:focus { top: 1rem; }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+        .top { display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; }
+        .logo { font-size: 1.875rem; font-weight: 800; text-decoration: none; letter-spacing: -.025em; background: linear-gradient(to right,#a78bfa,#3b82f6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .status { display: inline-block; border: 1px solid var(--line); background: var(--card); color: var(--accent); border-radius: 100px; padding: .25rem .75rem; font-size: .8rem; }
+        h1 { font-size: clamp(2.1rem, 6vw, 3.5rem); line-height: 1.12; font-weight: 800; letter-spacing: -.025em; margin: 1rem 0; }
+        .lead { color: var(--muted); font-size: 1.15rem; max-width: 42rem; }
+        .facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; margin: 2.5rem 0; padding: 1.5rem 0; border: solid var(--line); border-width: 1px 0; }
+        .facts dt { font-size: .85rem; color: var(--muted); }
+        .facts dd { font-weight: 500; }
+        figure { border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; margin-bottom: 3.5rem; }
+        figure img { display: block; width: 100%; height: auto; }
+        figcaption { background: #101624; color: #cbd5e1; font-size: .8rem; padding: .7rem 1rem; }
+        section { max-width: 42rem; margin-bottom: 3rem; }
+        h2 { font-size: 1.6rem; line-height: 1.3; font-weight: 700; margin-bottom: .8rem; }
+        h3 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 .3rem; }
+        section p, section li { color: var(--muted); }
+        section p + p { margin-top: 1rem; }
+        ol, ul { padding-left: 1.3rem; }
+        li + li { margin-top: .5rem; }
+        li strong { color: var(--text); font-weight: 600; }
+        .cta { max-width: none; border: 1px solid var(--line); background: var(--card); border-radius: 1rem; padding: 2rem; }
+        .cta div { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.25rem; }
+        .button { background: #7c3aed; color: #fff; text-decoration: none; font-weight: 500; padding: .75rem 1.4rem; border-radius: .75rem; }
+        .button:hover { background: #6d28d9; }
+        footer { color: var(--muted); font-size: .9rem; text-align: center; padding: 2rem 0 3rem; }
+        @media (max-width: 640px) { .facts { grid-template-columns: minmax(0,1fr); gap: 1rem; } }
+    </style>
+</head>
+
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="wrap">
+        <nav class="top" aria-label="Main">
+            <a href="/" class="logo" aria-label="Kevin Githinji, home">KG.</a>
+            <a href="/#projects">All projects</a>
+        </nav>
+
+        <main id="main">
+            <span class="status">Delivered to client</span>
+            <h1>Darasa Assessment Platform</h1>
+            <p class="lead">Darasa lets schools and independent teachers set assessments online, mark them, and release results when they are ready. I built the web app, the API, the database and the marking worker.</p>
+
+            <dl class="facts">
+                <div><dt>My role</dt><dd>Full-stack developer</dd></div>
+                <div><dt>Built with</dt><dd>React, TypeScript, Node.js, Express, PostgreSQL</dd></div>
+                <div><dt>Source code</dt><dd>Private</dd></div>
+            </dl>
+
+            <figure>
+                <img src="/assets/projects/darasa-sample.png" alt="Darasa teacher dashboard listing three open exams, with counts of published assessments, class enrollments and submissions" width="1440" height="1000">
+                <figcaption>Teacher dashboard, shown with sample data</figcaption>
+            </figure>
+
+            <section>
+                <h2>What it needed to do</h2>
+                <p>Multiple-choice and numerical answers can be marked by a computer. Written answers need a teacher's judgement. Darasa had to handle both in one assessment, without losing a learner's work or showing a result before the teacher had approved it.</p>
+            </section>
+
+            <section>
+                <h2>How an assessment runs</h2>
+                <ol>
+                    <li><strong>The teacher writes it.</strong> Questions can be multiple choice, numerical, written, or a task the teacher observes. Written questions carry a rubric.</li>
+                    <li><strong>The teacher publishes it.</strong> From then on the questions are locked, so every learner sits the same paper.</li>
+                    <li><strong>Learners answer.</strong> Their work saves as they go, and anything unfinished is submitted automatically at the deadline.</li>
+                    <li><strong>Darasa marks what it can.</strong> Objective questions are scored in the background. Written answers go to the teacher's marking inbox.</li>
+                    <li><strong>The teacher releases the results.</strong> Learners then see their scores and feedback, and the teacher can export the results.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Problems I had to solve</h2>
+
+                <h3>Marking that survives a crash</h3>
+                <p>Marking runs in its own worker process, so a busy marking queue doesn't hold up learners who are still writing. Submitting an assessment and queuing it for marking happen in one database transaction. If a worker stops halfway, its claim on the job expires and the job is picked up again. The old worker can't come back later and overwrite the new marks.</p>
+
+                <h3>The same assessment open in two tabs</h3>
+                <p>With autosave, an old tab can quietly replace newer answers. Each save carries a revision number, and the server refuses a save based on an out-of-date copy and asks the learner to reload.</p>
+
+                <h3>AI that suggests but never decides</h3>
+                <p>Darasa can optionally use an AI model to suggest marks for written answers. Each suggestion has to cover every rubric criterion, stay within the score limits, and quote the learner's own words as evidence. If it doesn't, it is rejected. A teacher reviews every suggestion, and with no AI connected, written answers simply go to the teacher unmarked.</p>
+
+                <h3>Keeping schools apart</h3>
+                <p>Many schools and teachers share one system. Access rules are enforced inside PostgreSQL with row-level security as well as in the API, which gives a second line of defence if a check in the application is missed.</p>
+            </section>
+
+            <section>
+                <h2>How it was tested</h2>
+                <p>In October 2026 the project had 41 unit tests and 15 integration tests, all passing. The integration tests run against a real PostgreSQL database. I also checked the main teacher and learner journeys in a browser, on desktop and mobile layouts.</p>
+            </section>
+
+            <section>
+                <h2>What it doesn't do yet</h2>
+                <p>Darasa doesn't accept handwritten or photographed answers, and it has no parent accounts or school-wide analytics. The accuracy of its AI suggestions hasn't been formally measured, which is one reason a teacher always has the final say.</p>
+            </section>
+
+            <section class="cta">
+                <h2>Need something similar?</h2>
+                <p>I build web applications for schools and businesses, and I'm open to full-stack roles.</p>
+                <div>
+                    <a class="button" href="mailto:kyvogithe@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+                    <a href="/#projects">See my other projects</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>&copy; 2026 Kevin Githinji</footer>
+    </div>
+</body>
+
+</html>
