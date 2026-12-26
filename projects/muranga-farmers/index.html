@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murang'a Farmers Support System | Kevin Githinji</title>
+    <meta name="description" content="A student project by Kevin Githinji: a PHP and MySQL system where Murang'a farmers report crop problems and agricultural officers follow them up.">
+    <meta name="author" content="Kevin Githinji">
+    <link rel="canonical" href="https://portfolio.kevorahub.com/projects/muranga-farmers/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Kevin Githinji">
+    <meta property="og:locale" content="en_KE">
+    <meta property="og:title" content="Murang'a Farmers Support System | Kevin Githinji">
+    <meta property="og:description" content="A student project where farmers report crop problems and agricultural officers follow them up.">
+    <meta property="og:url" content="https://portfolio.kevorahub.com/projects/muranga-farmers/">
+    <meta property="og:image" content="https://portfolio.kevorahub.com/assets/projects/farmers-system.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "name": "Murang'a Farmers Support System",
+          "url": "https://portfolio.kevorahub.com/projects/muranga-farmers/",
+          "image": "https://portfolio.kevorahub.com/assets/projects/farmers-system.png",
+          "description": "A student project where farmers report crop problems and agricultural officers follow them up.",
+          "keywords": "PHP, MySQL, JavaScript, Tailwind CSS, Google Gemini API, OpenWeather API",
+          "creator": {
+            "@type": "Person",
+            "name": "Kevin Githinji",
+            "url": "https://portfolio.kevorahub.com/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Kevin Githinji",
+              "item": "https://portfolio.kevorahub.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Murang'a Farmers Support System"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%237c3aed'/><text x='50' y='68' font-size='50' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'>KG</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        // Match the theme chosen on the home page
+        try { if (localStorage.getItem('theme') === 'light') document.documentElement.className = 'light'; } catch (e) { }
+    </script>
+    <link href="/projects/project.css" rel="stylesheet">
+</head>
+
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="wrap">
+        <nav class="top" aria-label="Main">
+            <a href="/" class="logo" aria-label="Kevin Githinji, home">KG.</a>
+            <a href="/#projects">All projects</a>
+        </nav>
+
+        <main id="main">
+            <span class="status">Student project</span>
+            <h1>Murang'a Farmers Support System</h1>
+            <p class="lead">A web system where farmers report crop problems, agricultural officers follow them up, and administrators can see what is still waiting. I built it as a student project, designed around farming in Murang'a County. It is not an official county system.</p>
+
+            <dl class="facts">
+                <div><dt>My role</dt><dd>Sole developer</dd></div>
+                <div><dt>Built with</dt><dd>PHP, MySQL, JavaScript, Tailwind CSS</dd></div>
+                <div><dt>Source code</dt><dd>Private</dd></div>
+            </dl>
+
+            <figure>
+                <img src="/assets/projects/farmers-system.png" alt="Preview of a farmer support dashboard with support requests by sub-county and recent requests" width="1440" height="1000">
+                <figcaption>Interface preview with sample data. The names and figures are not real.</figcaption>
+            </figure>
+
+            <section>
+                <h2>The idea</h2>
+                <p>A farmer who spots a crop disease needs the right officer to hear about it quickly, and needs to know what happens next. The system gives each problem a report that can be assigned, tracked and closed.</p>
+            </section>
+
+            <section>
+                <h2>How a report moves through the system</h2>
+                <ol>
+                    <li><strong>The farmer reports a problem.</strong> They describe it, choose how urgent it is, and can add a photo and GPS location.</li>
+                    <li><strong>The system suggests an officer.</strong> An administrator approves or rejects the suggestion.</li>
+                    <li><strong>The officer follows up.</strong> They can message the farmer, schedule a farm visit and add recommendations.</li>
+                    <li><strong>The farmer tracks progress.</strong> The report moves from pending to in progress to resolved, with notifications along the way.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Problems I had to solve</h2>
+
+                <h3>Choosing the right officer</h3>
+                <p>The system looks first for officers in the farmer's sub-county, then in the county, then anywhere. Within each group it picks the officer with the fewest open reports, so the work is shared out. An administrator still makes the final decision.</p>
+
+                <h3>Reports that go quiet</h3>
+                <p>A scheduled job finds reports with no update for 48 hours and emails the administrators a list, so a problem isn't forgotten because one person missed it.</p>
+
+                <h3>Farming answers at any time</h3>
+                <p>A chatbot built on Google's Gemini API is set up with details of Murang'a's climate, soils and crops. It also has a set of prepared answers on common topics such as fall armyworm, coffee leaf rust and soil fertility.</p>
+            </section>
+
+            <section>
+                <h2>Also included</h2>
+                <p>Farmers get a weather page, a community forum and learning resources. Administrators get user approvals, analytics, officer workload and an audit trail.</p>
+            </section>
+
+            <section>
+                <h2>Its limits</h2>
+                <p>As a student project, it has very few automated tests. The chatbot gives general guidance and doesn't replace advice from an agricultural officer.</p>
+            </section>
+
+            <section class="cta">
+                <h2>Need something similar?</h2>
+                <p>I build web applications for schools and businesses, and I'm open to full-stack roles.</p>
+                <div>
+                    <a class="button" href="mailto:kyvogithe@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+                    <a href="/#projects">See my other projects</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>&copy; 2026 Kevin Githinji</footer>
+    </div>
+</body>
+
+</html>
